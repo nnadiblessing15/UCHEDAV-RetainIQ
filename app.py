@@ -33,15 +33,36 @@ st.set_page_config(
 # UCHEDAV RETAINIQ - PROFESSIONAL DESIGN
 # --------------------------------------------------
 
-st.title("UCHEDAV RetainIQ")
-st.subheader("Customer Intelligence & Predictive Analytics Platform")
 
-st.write(
-    "Analyse customer behaviour, explore churn patterns "
-    "and predict potential customer churn."
-)
+# --------------------------------------------------
+# PROFESSIONAL DASHBOARD HEADER
+# --------------------------------------------------
 
-st.divider()
+with st.container(border=True):
+
+    st.caption("CUSTOMER INTELLIGENCE PLATFORM")
+
+    st.title("UCHEDAV RetainIQ")
+
+    st.subheader(
+        "Customer Intelligence & Predictive Analytics"
+    )
+
+    st.write(
+        "Understand customer behaviour, identify churn patterns "
+        "and generate predictive insights to support better "
+        "customer retention decisions."
+    )
+
+    st.divider()
+
+    col1, col2 = st.columns([3, 1])
+
+    with col1:
+        st.caption("ANALYTICS • MACHINE LEARNING • CUSTOMER RETENTION")
+
+    with col2:
+        st.caption("PLATFORM VERSION 1.0")
 
 # --------------------------------------------------
 # DATA UPLOAD
