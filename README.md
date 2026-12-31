@@ -64,3 +64,21 @@ GitHub: https://github.com/nnadiblessing15
 ---
 
 *UCHEDAV RetainIQ — Turning Customer Data into Predictive Insights.*
+
+## Live Demo
+
+Explore UCHEDAV RetainIQ:
+
+https://uchedav-retainiq.streamlit.app/
+
+## Project Status
+
+The application is deployed using Streamlit Community Cloud.
+
+Current features:
+- Customer churn analytics
+- Customer retention statistics
+- Interactive data visualisations
+- Logistic Regression prediction model
+- Model performance evaluation
+- 
