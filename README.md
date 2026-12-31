@@ -82,3 +82,33 @@ Current features:
 - Logistic Regression prediction model
 - Model performance evaluation
 - 
+
+## Model Performance
+
+UCHEDAV RetainIQ uses Logistic Regression
+to predict customer churn.
+
+The initial model was evaluated using a
+held-out test dataset.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | 72.57% |
+| Precision | 49.01% |
+| Recall | 79.68% |
+| F1 Score | 60.69% |
+| ROC-AUC | 83.51% |
+
+### Confusion Matrix Results
+
+| Actual Outcome | Predicted Retained | Predicted Churned |
+|---|---:|---:|
+| Retained | 723 | 310 |
+| Churned | 76 | 298 |
+
+The model identifies a substantial proportion
+of customers who actually churn, although
+there is room to improve prediction precision.
+
+These results represent an initial baseline
+and are not a guarantee of future performance.
