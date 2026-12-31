@@ -149,12 +149,25 @@ churned = int((df["Churn"] == "Yes").sum())
 retained = int((df["Churn"] == "No").sum())
 churn_rate = (churned / total_customers) * 100
 
+
 col1, col2, col3, col4 = st.columns(4)
 
-col1.metric("Total Customers", f"{total_customers:,}")
-col2.metric("Churned Customers", f"{churned:,}")
-col3.metric("Retained Customers", f"{retained:,}")
-col4.metric("Churn Rate", f"{churn_rate:.2f}%")
+with col1:
+    with st.container(border=True):
+        st.metric("Total Customers", f"{total_customers:,}")
+
+with col2:
+    with st.container(border=True):
+        st.metric("Churned Customers", f"{churned:,}")
+
+with col3:
+    with st.container(border=True):
+        st.metric("Retained Customers", f"{retained:,}")
+
+with col4:
+    with st.container(border=True):
+        st.metric("Churn Rate", f"{churn_rate:.2f}%")
+
 
 # --------------------------------------------------
 # CUSTOMER ANALYTICS
