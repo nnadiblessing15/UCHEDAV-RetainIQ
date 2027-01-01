@@ -70,7 +70,9 @@ GitHub: https://github.com/nnadiblessing15
 Explore UCHEDAV RetainIQ:
 
 https://uchedav-retainiq.streamlit.app/
+### Dashboard Preview
 
+![UCHEDAV RetainIQ Dashboard](dashboard-preview.png)
 ## Project Status
 
 The application is deployed using Streamlit Community Cloud.
