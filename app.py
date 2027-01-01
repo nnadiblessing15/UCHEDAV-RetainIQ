@@ -482,6 +482,7 @@ with st.form("customer_prediction_form"):
         "Predict Customer Churn"
     )
 
+
 if submitted:
 
     customer = pd.DataFrame([{
@@ -512,47 +513,51 @@ if submitted:
         prediction = model.predict(customer)[0]
         probability = model.predict_proba(customer)[0][1]
 
-        
-with st.container(border=True):
+        with st.container(border=True):
 
-    st.subheader("Customer Prediction Report")
+            st.subheader("Customer Prediction Report")
+            st.caption("INDIVIDUAL CUSTOMER RISK ASSESSMENT")
 
-    st.caption("INDIVIDUAL CUSTOMER RISK ASSESSMENT")
+            result_col, probability_col = st.columns(2)
 
-    result_col, probability_col = st.columns(2)
+            with result_col:
+                if prediction == 1:
+                    st.error("HIGHER CHURN RISK")
+                    st.write(
+                        "The model predicts that this customer "
+                        "is likely to churn."
+                    )
+                else:
+                    st.success("LOWER CHURN RISK")
+                    st.write(
+                        "The model predicts that this customer "
+                        "is likely to stay."
+                    )
 
-    with result_col:
-        if prediction == 1:
-            st.error("HIGHER CHURN RISK")
-            st.write("The model predicts that this customer is likely to churn.")
-        else:
-            st.success("LOWER CHURN RISK")
-            st.write("The model predicts that this customer is likely to stay.")
+            with probability_col:
+                st.metric(
+                    "Estimated Churn Probability",
+                    f"{probability * 100:.2f}%"
+                )
 
-    with probability_col:
-        st.metric(
-            "Estimated Churn Probability",
-            f"{probability * 100:.2f}%"
-        )
+            st.write("**Churn Probability Indicator**")
+            st.progress(float(probability))
 
-    st.write("**Churn Probability Indicator**")
-    st.progress(float(probability))
+            if probability >= 0.5:
+                st.warning(
+                    "The estimated churn probability is at or above "
+                    "the model's 50% classification threshold."
+                )
+            else:
+                st.info(
+                    "The estimated churn probability is below "
+                    "the model's 50% classification threshold."
+                )
 
-    if probability >= 0.5:
-        st.warning(
-            "The estimated churn probability is at or above "
-            "the model's 50% classification threshold."
-        )
-    else:
-        st.info(
-            "The estimated churn probability is below "
-            "the model's 50% classification threshold."
-        )
-
-    st.caption(
-        "This is a statistical estimate, not a guarantee "
-        "of future customer behaviour."
-    )
+            st.caption(
+                "This is a statistical estimate, not a guarantee "
+                "of future customer behaviour."
+            )
 
     except Exception as error:
         st.error(f"Unable to generate prediction: {error}")
