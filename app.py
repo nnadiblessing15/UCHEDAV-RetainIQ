@@ -65,6 +65,50 @@ with st.container(border=True):
         st.caption("PLATFORM VERSION 1.0")
 
 # --------------------------------------------------
+# PROFESSIONAL SIDEBAR NAVIGATION
+# --------------------------------------------------
+
+with st.sidebar:
+
+    st.title("UCHEDAV")
+    st.caption("RETAINIQ ANALYTICS")
+
+    st.divider()
+
+    st.markdown("### Navigation")
+
+    st.markdown(
+        "[Dashboard Overview](#2-customer-overview)"
+    )
+
+    st.markdown(
+        "[Customer Analytics](#3-customer-analytics)"
+    )
+
+    st.markdown(
+        "[Churn Prediction](#5-individual-customer-churn-prediction)"
+    )
+
+    st.markdown(
+        "[Model Performance](#4-churn-prediction-model)"
+    )
+
+    st.divider()
+
+    st.markdown("### About")
+
+    st.caption(
+        "UCHEDAV RetainIQ is a customer intelligence "
+        "and predictive analytics platform designed "
+        "to explore customer behaviour and predict churn."
+    )
+
+    st.divider()
+
+    st.caption("Customer Intelligence • Machine Learning")
+    st.caption("Version 1.0")
+
+# --------------------------------------------------
 # DATA UPLOAD
 # --------------------------------------------------
 
