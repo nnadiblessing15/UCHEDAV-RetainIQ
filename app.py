@@ -3,7 +3,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import hashlib
-
+import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -414,6 +414,35 @@ with st.container(border=True):
         matrix_df,
         use_container_width=True
     )
+
+    fig, ax = plt.subplots(figsize=(7, 5))
+
+    image = ax.imshow(matrix, cmap="Blues")
+
+    ax.set_title("Customer Churn Confusion Matrix")
+    ax.set_xlabel("Predicted Class")
+    ax.set_ylabel("Actual Class")
+
+    ax.set_xticks([0, 1])
+    ax.set_yticks([0, 1])
+
+    ax.set_xticklabels(["Retained", "Churned"])
+    ax.set_yticklabels(["Retained", "Churned"])
+
+    for i in range(2):
+        for j in range(2):
+            ax.text(
+                j, i, str(matrix[i, j]),
+                ha="center",
+                va="center",
+                color="black",
+                fontsize=14,
+                fontweight="bold"
+            )
+
+    fig.colorbar(image, ax=ax)
+    st.pyplot(fig)
+    plt.close(fig)
 
 with st.container(border=True):
 
