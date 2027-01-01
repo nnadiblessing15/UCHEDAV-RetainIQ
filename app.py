@@ -468,24 +468,47 @@ if submitted:
         prediction = model.predict(customer)[0]
         probability = model.predict_proba(customer)[0][1]
 
-        st.subheader("Prediction Result")
+        
+with st.container(border=True):
 
+    st.subheader("Customer Prediction Report")
+
+    st.caption("INDIVIDUAL CUSTOMER RISK ASSESSMENT")
+
+    result_col, probability_col = st.columns(2)
+
+    with result_col:
         if prediction == 1:
-            st.error("This customer is predicted as LIKELY TO CHURN.")
+            st.error("HIGHER CHURN RISK")
+            st.write("The model predicts that this customer is likely to churn.")
         else:
-            st.success("This customer is predicted as LIKELY TO STAY.")
+            st.success("LOWER CHURN RISK")
+            st.write("The model predicts that this customer is likely to stay.")
 
+    with probability_col:
         st.metric(
             "Estimated Churn Probability",
             f"{probability * 100:.2f}%"
         )
 
-        st.progress(float(probability))
+    st.write("**Churn Probability Indicator**")
+    st.progress(float(probability))
 
-        st.caption(
-            "This probability is a model estimate, not a guarantee "
-            "of what the customer will do."
+    if probability >= 0.5:
+        st.warning(
+            "The estimated churn probability is at or above "
+            "the model's 50% classification threshold."
         )
+    else:
+        st.info(
+            "The estimated churn probability is below "
+            "the model's 50% classification threshold."
+        )
+
+    st.caption(
+        "This is a statistical estimate, not a guarantee "
+        "of future customer behaviour."
+    )
 
     except Exception as error:
         st.error(f"Unable to generate prediction: {error}")
