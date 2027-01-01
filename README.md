@@ -5,6 +5,27 @@
 
 UCHEDAV RetainIQ is a machine learning project designed to analyse customer behaviour, predict customer churn, and provide useful insights that can support customer retention decisions.
 
+## Business Problem
+
+Customer churn is a major challenge for subscription-based businesses. When customers discontinue their services, businesses lose recurring revenue and may struggle to identify the reasons behind customer departures.
+
+Without proper data analysis, it can be difficult to recognise customers who are likely to leave before they do so.
+
+## Our Solution
+
+UCHEDAV RetainIQ uses data analytics and machine learning to analyse customer behaviour and estimate the likelihood of customer churn.
+
+The platform helps users:
+- Identify patterns associated with customer churn.
+- Understand customer behaviour through interactive visualisations.
+- Estimate individual customer churn probabilities.
+- Interpret model performance using evaluation metrics.
+- Support informed, data-driven customer retention decisions.
+
+## Business Value
+
+By turning customer data into predictive insights, UCHEDAV RetainIQ demonstrates how machine learning can help businesses understand customer behaviour and make better-informed decisions.
+
 ## Project Overview
 
 Customer churn occurs when customers stop using a company's products or services.
