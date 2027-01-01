@@ -175,39 +175,52 @@ with col4:
 
 st.header("3. Customer Analytics")
 
+
 chart1, chart2 = st.columns(2)
 
 with chart1:
-    st.subheader("Customer Churn Distribution")
-    churn_counts = df["Churn"].value_counts()
-    st.bar_chart(churn_counts)
+    with st.container(border=True):
+        st.subheader("Customer Churn Distribution")
+        st.caption("Comparison of customers who stayed and left.")
+
+        churn_counts = df["Churn"].value_counts()
+        st.bar_chart(churn_counts)
 
 with chart2:
-    st.subheader("Churn Rate by Contract")
+    with st.container(border=True):
+        st.subheader("Churn Rate by Contract")
+        st.caption("Percentage of customers leaving by contract type.")
 
-    contract_churn = (
-        df.groupby("Contract")["Churn"]
-        .apply(lambda x: (x == "Yes").mean() * 100)
-        .sort_values(ascending=False)
-    )
+        contract_churn = (
+            df.groupby("Contract")["Churn"]
+            .apply(lambda x: (x == "Yes").mean() * 100)
+            .sort_values(ascending=False)
+        )
 
-    st.bar_chart(contract_churn)
+        st.bar_chart(contract_churn)
 
 chart3, chart4 = st.columns(2)
 
 with chart3:
-    st.subheader("Average Customer Tenure")
-    st.metric(
-        "Average Tenure",
-        f"{df['tenure'].mean():.1f} months"
-    )
+    with st.container(border=True):
+        st.subheader("Average Customer Tenure")
+        st.caption("Average length of customer relationships.")
+
+        st.metric(
+            "Average Tenure",
+            f"{df['tenure'].mean():.1f} months"
+        )
 
 with chart4:
-    st.subheader("Average Monthly Charges")
-    st.metric(
-        "Average Monthly Charges",
-        f"${df['MonthlyCharges'].mean():.2f}"
-    )
+    with st.container(border=True):
+        st.subheader("Average Monthly Charges")
+        st.caption("Average monthly customer billing.")
+
+        st.metric(
+            "Average Monthly Charges",
+            f"${df['MonthlyCharges'].mean():.2f}"
+        )
+
 
 st.subheader("Customer Records")
 st.dataframe(df.head(20), use_container_width=True)
