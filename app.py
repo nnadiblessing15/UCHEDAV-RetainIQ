@@ -371,23 +371,86 @@ model = st.session_state["retainiq_model"]
 metrics = st.session_state["retainiq_metrics"]
 matrix = st.session_state["retainiq_matrix"]
 
-metric_columns = st.columns(5)
 
-for column, (name, value) in zip(
-    metric_columns,
-    metrics.items()
-):
-    column.metric(name, f"{value * 100:.2f}%")
+# --------------------------------------------------
+# PROFESSIONAL MODEL PERFORMANCE REPORT
+# --------------------------------------------------
 
-st.subheader("Confusion Matrix")
+st.divider()
 
-matrix_df = pd.DataFrame(
-    matrix,
-    index=["Actual Retained", "Actual Churned"],
-    columns=["Predicted Retained", "Predicted Churned"]
+st.header("Model Performance Report")
+
+st.write(
+    "Evaluation of the machine-learning model "
+    "using an independent test dataset."
 )
 
-st.dataframe(matrix_df, use_container_width=True)
+with st.container(border=True):
+
+    st.subheader("Evaluation Metrics")
+
+    metric_columns = st.columns(5)
+
+    for column, (name, value) in zip(
+        metric_columns,
+        metrics.items()
+    ):
+        column.metric(
+            name,
+            f"{value * 100:.2f}%"
+        )
+
+with st.container(border=True):
+
+    st.subheader("Confusion Matrix")
+
+    matrix_df = pd.DataFrame(
+        matrix,
+        index=["Actual Retained", "Actual Churned"],
+        columns=["Predicted Retained", "Predicted Churned"]
+    )
+
+    st.dataframe(
+        matrix_df,
+        use_container_width=True
+    )
+
+with st.container(border=True):
+
+    st.subheader("Performance Interpretation")
+
+    st.write(
+        f"**Accuracy:** The model correctly classified "
+        f"{metrics['Accuracy'] * 100:.2f}% of test customers."
+    )
+
+    st.write(
+        f"**Precision:** {metrics['Precision'] * 100:.2f}% "
+        "of customers predicted to churn actually churned."
+    )
+
+    st.write(
+        f"**Recall:** The model identified "
+        f"{metrics['Recall'] * 100:.2f}% of customers "
+        "who actually churned."
+    )
+
+    st.write(
+        f"**F1 Score:** The model achieved an F1 score of "
+        f"{metrics['F1 Score'] * 100:.2f}%."
+    )
+
+    st.write(
+        f"**ROC-AUC:** The model achieved "
+        f"{metrics['ROC-AUC'] * 100:.2f}%, indicating "
+        "its ability to distinguish between churn classes."
+    )
+
+    st.caption(
+        "These results describe performance on the test dataset "
+        "and do not guarantee performance on future customers."
+    )
+
 
 # --------------------------------------------------
 # INDIVIDUAL CUSTOMER PREDICTION
