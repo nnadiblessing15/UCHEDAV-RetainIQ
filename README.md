@@ -135,3 +135,19 @@ there is room to improve prediction precision.
 
 These results represent an initial baseline
 and are not a guarantee of future performance.
+## Screenshots & Features
+
+### 1. Customer Overview
+Provides a summary of customer data, including key customer metrics and churn distribution.
+
+### 2. Customer Analytics
+Visualises customer behaviour and highlights patterns associated with customer churn.
+
+### 3. Churn Prediction
+Allows users to enter individual customer details and estimate their likelihood of churning.
+
+### 4. Model Performance
+Displays model evaluation metrics, a confusion matrix, and a visual performance summary.
+
+### 5. Interactive Dashboard
+Combines customer insights, analytics, and machine learning predictions in one interface.
